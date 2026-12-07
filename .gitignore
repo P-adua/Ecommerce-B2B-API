@@ -2,3 +2,9 @@ node_modules
 .env
 
 /generated/prisma
+
+AGENTS.md
+segundo-cerebro-claude.md
+segundo-cerebro-deepseek.md
+segundo-cerebro-gemini.md
+segundo-cerebro-gpt.md
