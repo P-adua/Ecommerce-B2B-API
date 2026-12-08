@@ -67,7 +67,7 @@ src/
 
 ## Roadmap
 
-- [ ] Autenticação com JWT e perfis (empresa compradora e admin)
+- [x] Autenticação com JWT e perfis (empresa compradora e admin)
 - [ ] Pedidos e itens do pedido
 - [ ] Preços por volume (regras de desconto no servidor)
 - [ ] Testes automatizados
