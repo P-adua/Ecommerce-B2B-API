@@ -22,6 +22,7 @@ model Product {
   specPower     String
   specSpeed     String
   specType      String
+  orderItems OrderItem[]
 }
 
 model User {
@@ -32,4 +33,40 @@ model User {
   cnpj         String @unique
   companyName  String
   segment      String
+  orders Order[]
+}
+
+model Order {
+  id            Int         @id @default(autoincrement())
+  userId        Int
+  user          User        @relation(fields: [userId], references: [id])
+  status        String      @default("PROCESSING")
+  paymentMethod String
+  shippingMode  String
+  shippingType  String?
+  subtotalCents Int
+  discountCents Int
+  shippingCents Int
+  totalCents    Int
+  createdAt     DateTime    @default(now())
+  items         OrderItem[]
+
+  @@index([userId])
+}
+
+model OrderItem {
+  id              Int     @id @default(autoincrement())
+  orderId         Int
+  order           Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId       Int
+  product         Product @relation(fields: [productId], references: [id])
+  sku             String
+  name            String
+  quantity        Int
+  unitPriceCents  Int
+  discountPercent Int
+  lineTotalCents  Int
+  shippingType    String?
+
+  @@index([orderId])
 }

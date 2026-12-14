@@ -4,7 +4,10 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function main() {
+  await prisma.orderItem.deleteMany();
+  await prisma.order.deleteMany();
   await prisma.product.deleteMany();
+  await prisma.user.deleteMany();
 
   await prisma.product.createMany({
     data: [
@@ -107,8 +110,6 @@ async function main() {
     ],
   });
 }
-
-await prisma.user.deleteMany();
 
 await prisma.user.createMany({
   data: [
